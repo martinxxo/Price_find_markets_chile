@@ -613,8 +613,8 @@ class TestBlackFridaySimulation(unittest.TestCase):
                         )
                 self.assertEqual(storage.conn.execute("SELECT COUNT(*) FROM products").fetchone()[0], 501)
 
-                # 4. Verify history trimming still caps at 30 when observations > 30
-                for step in range(35):
+                # 4. Verify history trimming still caps at 10 when observations > 10
+                for step in range(15):
                     prev = storage.get_product("SKU-BASE")
                     with storage.batch_transaction():
                         storage.upsert_product(
@@ -623,7 +623,35 @@ class TestBlackFridaySimulation(unittest.TestCase):
                             existing_loaded=True,
                         )
                 hist_count = storage.conn.execute("SELECT COUNT(*) FROM price_history WHERE sku = 'SKU-BASE'").fetchone()[0]
-                self.assertEqual(hist_count, 30)
+                self.assertEqual(hist_count, 10)
+
+    def test_blocks_games_console_accessories_pc_accessories_and_womens_items(self) -> None:
+        """Verify video games, console accessories, PC accessories, and women's items are strictly blocked."""
+        from src.filters import contains_blocked_keyword
+
+        blocked_samples = [
+            "Control Inalámbrico PS5 DualSense Midnight Black",
+            "Juego PS5 God of War Ragnarok",
+            "Videojuego EA SPORTS FC 27 para Nintendo Switch",
+            "Estación de Carga Dualsense PS5 Blanco",
+            "Hub USB-C 7 en 1 Adaptador HDMI",
+            "Base Enfriadora Cooling Pad para Notebook",
+            "Perfume Mujer Lancôme La Vie Est Belle EDP 100ml",
+            "Chaqueta Parka Mujer Columbia",
+            "Vestido Largo Fiesta Dama Negro",
+        ]
+        for title in blocked_samples:
+            self.assertTrue(contains_blocked_keyword(title), f"Expected blocked: {title}")
+
+        allowed_samples = [
+            "Consola PlayStation 5 Slim 1TB Edición Estándar",
+            "Perfume Hombre Dior Sauvage EDP 100ml",
+            "Chaqueta Hombre Columbia Impermeable",
+            "Notebook Lenovo IdeaPad Slim 3 15.6 AMD Ryzen 5",
+            "Mouse Gamer Logitech G309 Lightspeed",
+        ]
+        for title in allowed_samples:
+            self.assertFalse(contains_blocked_keyword(title), f"Unexpectedly blocked: {title}")
 
     def test_telegram_notify_categories_filter_and_new_categories(self) -> None:
         """Verify Telegram notifications fire for all requested categories (incl. watches/perfumes/apparel/hogar) and skip unrequested ones."""

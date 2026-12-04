@@ -317,8 +317,8 @@ class PriceStorage:
                 "INSERT INTO price_history (sku, price, observed_at) VALUES (?, ?, ?)",
                 (snapshot.sku, price, now),
             )
-            # Keep at most the latest 30 observations per SKU to keep DB compact
-            if new_count > 30:
+            # Keep at most the latest 10 observations per SKU to keep DB compact (<100MB GitHub limit)
+            if new_count > 10:
                 self.conn.execute(
                     """
                     DELETE FROM price_history
@@ -327,16 +327,37 @@ class PriceStorage:
                           SELECT id FROM price_history
                           WHERE sku = ?
                           ORDER BY id DESC
-                          LIMIT 30
+                          LIMIT 10
                       )
                     """,
                     (snapshot.sku, snapshot.sku),
                 )
 
+    def compact_database(self, keep_history_per_sku: int = 10) -> None:
+        """Trim excess price_history, delete orphan rows, and VACUUM to keep DB compact."""
+        with self.conn:
+            self.conn.execute(
+                "DELETE FROM price_history WHERE sku NOT IN (SELECT sku FROM products)"
+            )
+            self.conn.execute(
+                """
+                DELETE FROM price_history
+                WHERE id NOT IN (
+                    SELECT id FROM (
+                        SELECT id,
+                               ROW_NUMBER() OVER (PARTITION BY sku ORDER BY id DESC) AS rn
+                        FROM price_history
+                    ) WHERE rn <= ?
+                )
+                """,
+                (keep_history_per_sku,),
+            )
+        self.conn.execute("VACUUM")
+
     def get_median_historical_price(self, sku: str) -> Optional[int]:
         """Compute spike-resistant median price from recent price_history observations."""
         rows = self.conn.execute(
-            "SELECT price FROM price_history WHERE sku = ? ORDER BY id DESC LIMIT 30",
+            "SELECT price FROM price_history WHERE sku = ? ORDER BY id DESC LIMIT 10",
             (sku,),
         ).fetchall()
         prices = [int(r["price"]) for r in rows if int(r["price"]) > 0]

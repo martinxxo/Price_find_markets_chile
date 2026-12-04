@@ -24,6 +24,8 @@ CATEGORY_URLS = {
     "componentes": "https://www.falabella.com/falabella-cl/category/cat2062/Monitores",
     "camaras": "https://www.falabella.com/falabella-cl/category/cat2023/Camaras",
     "cafe": "https://www.falabella.com/falabella-cl/category/cat3045/Cafeteras",
+    "ropa_hombre": "https://www.falabella.com/falabella-cl/category/cat2005/Moda-Hombre",
+    "perfumes_hombre": "https://www.falabella.com/falabella-cl/category/cat2076/Perfumes-Hombre",
 }
 
 _NEXT_DATA_RE = re.compile(

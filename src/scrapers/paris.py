@@ -29,6 +29,8 @@ PARIS_DIRECT_URLS = [
     ("componentes", "https://www.paris.cl/search/?q=monitor"),
     ("camaras", "https://www.paris.cl/tecnologia/fotografia/"),
     ("cafe", "https://www.paris.cl/search/?q=cafetera"),
+    ("ropa_hombre", "https://www.paris.cl/hombre/moda/"),
+    ("perfumes_hombre", "https://www.paris.cl/belleza/perfumes/perfumes-hombre/"),
 ]
 
 _NEXT_FLIGHT_RE = re.compile(
