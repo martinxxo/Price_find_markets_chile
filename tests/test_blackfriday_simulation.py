@@ -639,6 +639,12 @@ class TestBlackFridaySimulation(unittest.TestCase):
             "Perfume Mujer Lancôme La Vie Est Belle EDP 100ml",
             "Chaqueta Parka Mujer Columbia",
             "Vestido Largo Fiesta Dama Negro",
+            "Lavadora Carga Superior 15 Kg LG",
+            "Secadora Ropa 8 Kg Sindelen",
+            "Refrigerador Hisense Side by Side No Frost",
+            "Hielera Eléctrica Portátil 20L",
+            "Polerón Niño Adidas Originals",
+            "Coche Paseo Bebé Plegable Infanti",
         ]
         for title in blocked_samples:
             self.assertTrue(contains_blocked_keyword(title), f"Expected blocked: {title}")

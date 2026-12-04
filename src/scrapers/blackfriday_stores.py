@@ -65,9 +65,7 @@ BLACKFRIDAY_CATEGORIES: list[tuple[str, int, int]] = [
     ("cafe", 219, 60),             # Cafeteras
     ("electrodomesticos", 256, 50),# Air fryers
     ("electrodomesticos", 18, 50), # Aspiradoras
-    ("electrodomesticos", 15, 40), # Refrigeradores
     ("electrodomesticos", 17, 40), # Hornos y Microondas
-    ("electrodomesticos", 19, 40), # Lavadoras y Secadoras
 ]
 
 
