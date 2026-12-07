@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-07T08:05:20.792202+00:00",
+  "generated_at": "2026-12-07T08:10:30.156125+00:00",
   "mode": "scan",
   "total_monitored_products": 21957,
-  "total_active_deals": 1037,
+  "total_active_deals": 1035,
   "counts_by_type": {
     "GLITCH": 7,
     "VIP": 0,
-    "FLASH": 684,
+    "FLASH": 682,
     "DOLARES_PREMIO": 346
   },
   "counts_by_store": {
@@ -25,7 +25,7 @@
     "MacOnline": 2,
     "MercadoLibre": 103,
     "PC Factory": 21,
-    "Paris": 122,
+    "Paris": 120,
     "Ripley": 28,
     "Sodimac": 2,
     "Tecnomas": 11,
@@ -58,7 +58,7 @@
       "url": "https://www.mercadolibre.cl/p/MLC39962085?pdp_filters=official_store%3Aall",
       "image_url": "https://http2.mlstatic.com/D_Q_NP_2X_715678-MLU78765136521_082024-E.webp",
       "detected_at": "2026-12-07T03:55:37.160424+00:00",
-      "updated_at": "2026-12-07T08:05:19.477274+00:00",
+      "updated_at": "2026-12-07T08:10:28.955242+00:00",
       "dolares_premio_pct": 0,
       "dolares_premio_amount": 0.0,
       "copay_clp": 0
@@ -1867,7 +1867,7 @@
       "url": "https://www.falabella.com/falabella-cl/product/17450989/PARLANTE-STANMORE-III-MARSHALL-BLCK",
       "image_url": "https://media.falabella.com/falabellaCL/17450989_1/public",
       "detected_at": "2026-12-04T21:40:02.948522+00:00",
-      "updated_at": "2026-12-07T08:05:18.625446+00:00",
+      "updated_at": "2026-12-07T08:10:28.170800+00:00",
       "dolares_premio_pct": 0,
       "dolares_premio_amount": 0.0,
       "copay_clp": 0
@@ -2353,7 +2353,7 @@
       "url": "https://www.falabella.com/falabella-cl/product/80808899/asus-tuf-gaming-fx607-intel-core-i5-16gb-ram-512gb-ssd-nvidia-geforce-rtx-5050",
       "image_url": "https://media.falabella.com/falabellaCL/80808899_01/public",
       "detected_at": "2026-12-04T10:40:28.396000+00:00",
-      "updated_at": "2026-12-07T08:05:18.522185+00:00",
+      "updated_at": "2026-12-07T08:10:28.074588+00:00",
       "dolares_premio_pct": 0,
       "dolares_premio_amount": 0.0,
       "copay_clp": 0
@@ -2623,7 +2623,7 @@
       "url": "https://www.falabella.com/falabella-cl/product/17188061/jbl-parlante-bluetooth-clip-5-negro",
       "image_url": "https://media.falabella.com/falabellaCL/17188063_1/public",
       "detected_at": "2026-12-04T21:40:02.948522+00:00",
-      "updated_at": "2026-12-07T08:05:18.624001+00:00",
+      "updated_at": "2026-12-07T08:10:28.170128+00:00",
       "dolares_premio_pct": 0,
       "dolares_premio_amount": 0.0,
       "copay_clp": 0
@@ -2758,7 +2758,7 @@
       "url": "https://www.falabella.com/falabella-cl/product/17324050/cafetera-espresso-5502-inox-oster",
       "image_url": "https://media.falabella.com/falabellaCL/17324050_1/public",
       "detected_at": "2026-11-26T23:10:25.416763+00:00",
-      "updated_at": "2026-12-07T08:05:18.607670+00:00",
+      "updated_at": "2026-12-07T08:10:28.153984+00:00",
       "dolares_premio_pct": 0,
       "dolares_premio_amount": 0.0,
       "copay_clp": 0
@@ -2839,7 +2839,7 @@
       "url": "https://simple.ripley.cl/mouse-inalambrico-hp-200-2hu85aa-2000403724495p",
       "image_url": "https://rimage.ripley.cl/home.ripley/Attachment/WOP/1/2000403724495/full_image-2000403724495",
       "detected_at": "2026-11-26T16:50:22.195138+00:00",
-      "updated_at": "2026-12-07T08:05:19.244916+00:00",
+      "updated_at": "2026-12-07T08:10:28.725333+00:00",
       "dolares_premio_pct": 0,
       "dolares_premio_amount": 0.0,
       "copay_clp": 0
@@ -3028,7 +3028,7 @@
       "url": "https://www.falabella.com/falabella-cl/product/80598126/B-Series%20Soundbar%20HW-B650F%203.1%20Subwoofer%20(2025)%20Samsung",
       "image_url": "https://media.falabella.com/falabellaCL/80598126_1/public",
       "detected_at": "2026-12-06T21:55:24.358076+00:00",
-      "updated_at": "2026-12-07T08:05:18.625217+00:00",
+      "updated_at": "2026-12-07T08:10:28.169629+00:00",
       "dolares_premio_pct": 0,
       "dolares_premio_amount": 0.0,
       "copay_clp": 0
@@ -3919,7 +3919,7 @@
       "url": "https://www.falabella.com/falabella-cl/product/80787954/juego-marvel-tokon-fighting-souls-ps5-playstation",
       "image_url": "https://media.falabella.com/falabellaCL/80787954_1/public",
       "detected_at": "2026-11-26T20:40:22.120368+00:00",
-      "updated_at": "2026-12-07T08:05:18.604968+00:00",
+      "updated_at": "2026-12-07T08:10:28.151629+00:00",
       "dolares_premio_pct": 0,
       "dolares_premio_amount": 0.0,
       "copay_clp": 0
@@ -3973,7 +3973,7 @@
       "url": "https://www.falabella.com/falabella-cl/product/80821870/cama-europea-premium-full-cic",
       "image_url": "https://media.falabella.com/falabellaCL/80821870_1/public",
       "detected_at": "2026-12-06T15:15:26.304889+00:00",
-      "updated_at": "2026-12-07T08:05:18.580960+00:00",
+      "updated_at": "2026-12-07T08:10:28.128979+00:00",
       "dolares_premio_pct": 0,
       "dolares_premio_amount": 0.0,
       "copay_clp": 0
@@ -4594,7 +4594,7 @@
       "url": "https://www.falabella.com/falabella-cl/product/80529200/Cafetera-Citiz-Milk-Nespresso",
       "image_url": "https://media.falabella.com/falabellaCL/80529200_1/public",
       "detected_at": "2026-12-06T21:00:32.306941+00:00",
-      "updated_at": "2026-12-07T08:05:18.621463+00:00",
+      "updated_at": "2026-12-07T08:10:28.167173+00:00",
       "dolares_premio_pct": 0,
       "dolares_premio_amount": 0.0,
       "copay_clp": 0
@@ -4810,7 +4810,7 @@
       "url": "https://www.falabella.com/falabella-cl/product/15002156/cama-europea-excama-europeallencama-europea-full-x-1-90mt-base-normal-cic",
       "image_url": "https://media.falabella.com/falabellaCL/15002156_1/public",
       "detected_at": "2026-12-06T15:15:26.306578+00:00",
-      "updated_at": "2026-12-07T08:05:18.581872+00:00",
+      "updated_at": "2026-12-07T08:10:28.129833+00:00",
       "dolares_premio_pct": 0,
       "dolares_premio_amount": 0.0,
       "copay_clp": 0
@@ -5215,7 +5215,7 @@
       "url": "https://www.falabella.com/falabella-cl/product/17090710/cama-europea-new-style-4-full-x-2-00mt-base-normal-rosen",
       "image_url": "https://media.falabella.com/falabellaCL/17090710_1/public",
       "detected_at": "2026-11-26T16:47:34.364806+00:00",
-      "updated_at": "2026-12-07T08:05:18.580671+00:00",
+      "updated_at": "2026-12-07T08:10:28.128693+00:00",
       "dolares_premio_pct": 0,
       "dolares_premio_amount": 0.0,
       "copay_clp": 0
@@ -5539,7 +5539,7 @@
       "url": "https://www.pcfactory.cl/producto/49917-hyperx-audifonos-gamer-hyperx-cloud-alpha-red--wireless",
       "image_url": "https://assets.pcfactory.cl/public/foto/49917/1.jpg?t=1796389497108",
       "detected_at": "2026-11-28T19:15:32.448753+00:00",
-      "updated_at": "2026-12-07T07:50:26.468199+00:00",
+      "updated_at": "2026-12-07T08:10:29.409474+00:00",
       "dolares_premio_pct": 0,
       "dolares_premio_amount": 0.0,
       "copay_clp": 0
@@ -5944,7 +5944,7 @@
       "url": "https://www.falabella.com/falabella-cl/product/80526941/harman-kardon-parlante-bluetooth-onyx-9-gris",
       "image_url": "https://media.falabella.com/falabellaCL/80526941_1/public",
       "detected_at": "2026-12-04T21:40:02.948522+00:00",
-      "updated_at": "2026-12-07T07:55:28.445546+00:00",
+      "updated_at": "2026-12-07T08:10:28.172447+00:00",
       "dolares_premio_pct": 0,
       "dolares_premio_amount": 0.0,
       "copay_clp": 0
@@ -5971,7 +5971,7 @@
       "url": "https://www.falabella.com/falabella-cl/product/80526941/harman-kardon-parlante-bluetooth-onyx-9-gris",
       "image_url": "https://media.falabella.com/falabellaCL/80589059_1/public",
       "detected_at": "2026-12-04T21:50:22.894746+00:00",
-      "updated_at": "2026-12-07T08:05:18.622742+00:00",
+      "updated_at": "2026-12-07T08:10:28.168387+00:00",
       "dolares_premio_pct": 0,
       "dolares_premio_amount": 0.0,
       "copay_clp": 0
@@ -6997,7 +6997,7 @@
       "url": "https://www.falabella.com/falabella-cl/product/17306975/cama-europea-anatomic-full-x-2-00mt-base-normal-cic",
       "image_url": "https://media.falabella.com/falabellaCL/17306975_1/public",
       "detected_at": "2026-11-26T16:47:34.365880+00:00",
-      "updated_at": "2026-12-07T08:05:18.581597+00:00",
+      "updated_at": "2026-12-07T08:10:28.129568+00:00",
       "dolares_premio_pct": 0,
       "dolares_premio_amount": 0.0,
       "copay_clp": 0
@@ -7294,7 +7294,7 @@
       "url": "https://www.falabella.com/falabella-cl/product/prod131429882/Audifono-Inalambrico-con-Cancelacion-de-Ruido-ULT-WEAR-WH-ULT900",
       "image_url": "https://media.falabella.com/falabellaCL/17107580_1/public",
       "detected_at": "2026-12-04T21:40:02.948522+00:00",
-      "updated_at": "2026-12-07T08:05:18.626261+00:00",
+      "updated_at": "2026-12-07T08:10:28.171988+00:00",
       "dolares_premio_pct": 0,
       "dolares_premio_amount": 0.0,
       "copay_clp": 0
@@ -7646,33 +7646,6 @@
       "image_url": "https://http2.mlstatic.com/D_NQ_NP_839444-MLA99945643745_112025-O.webp",
       "detected_at": "2026-12-01T04:20:37.109438+00:00",
       "updated_at": "2026-12-02T03:25:41.031057+00:00",
-      "dolares_premio_pct": 0,
-      "dolares_premio_amount": 0.0,
-      "copay_clp": 0
-    },
-    {
-      "sku": "PAR-294043999",
-      "store": "Paris",
-      "title": "Parlante Bluetooth Boombox 4 Negro",
-      "brand": "JBL",
-      "category": "audio",
-      "alert_type": "FLASH",
-      "effective_price": 339990,
-      "current_price": 339990,
-      "card_price": null,
-      "normal_price": 549990,
-      "payment_type": "Todo Medio de Pago",
-      "previous_real_price": 549990,
-      "min_historical_price": 339990,
-      "real_drop_pct": 38.2,
-      "store_discount_pct": 38.2,
-      "savings_clp": 210000,
-      "reason": "Prioritario (JBL) con -38.2% (ahorro $210.000) · ⚠️ Sin cotejo externo (verificar precio real)",
-      "seller_name": "Paris",
-      "url": "https://www.paris.cl/parlante-bluetooth-boombox-4-negro-294043999.html",
-      "image_url": "https://cl-dam-resizer.ecomm.cencosud.com/unsafe/adaptive-fit-in/792x1068/cl/paris/294043999/variant/68dc397aeeea6235eeae0f90/images/4993b2b0-7256-4064-b0c2-04f8a332271a/294043999-0000-001.jpg",
-      "detected_at": "2026-12-07T07:55:28.521969+00:00",
-      "updated_at": "2026-12-07T07:55:28.522034+00:00",
       "dolares_premio_pct": 0,
       "dolares_premio_amount": 0.0,
       "copay_clp": 0
@@ -8185,7 +8158,7 @@
       "url": "https://www.falabella.com/falabella-cl/product/80526945/parlante-bluetooth-flip-7-jbl",
       "image_url": "https://media.falabella.com/falabellaCL/80526951_1/public",
       "detected_at": "2026-12-04T21:50:22.898074+00:00",
-      "updated_at": "2026-12-06T19:50:25.874456+00:00",
+      "updated_at": "2026-12-07T08:10:28.174308+00:00",
       "dolares_premio_pct": 0,
       "dolares_premio_amount": 0.0,
       "copay_clp": 0
@@ -8671,7 +8644,7 @@
       "url": "https://www.falabella.com/falabella-cl/product/16820060/Cafetera-con-Capsula-Gran-Lattissima-Negra-Nespresso",
       "image_url": "https://media.falabella.com/falabellaCL/16820060_01/public",
       "detected_at": "2026-11-26T17:10:23.093264+00:00",
-      "updated_at": "2026-12-07T08:05:18.615682+00:00",
+      "updated_at": "2026-12-07T08:10:28.161503+00:00",
       "dolares_premio_pct": 0,
       "dolares_premio_amount": 0.0,
       "copay_clp": 0
@@ -8779,7 +8752,7 @@
       "url": "https://www.abc.cl/horno-microondas-ursus-trotter-avantgarde-60/23734168.html",
       "image_url": "https://www.abc.cl/dw/image/v2/BCPP_PRD/on/demandware.static/-/Sites-master-catalog/default/dwde0cb619/images/large/23734168.jpg?sw=1200&sh=1200&sm=fit",
       "detected_at": "2026-12-03T15:10:40.131893+00:00",
-      "updated_at": "2026-12-07T07:50:26.882462+00:00",
+      "updated_at": "2026-12-07T08:10:29.862114+00:00",
       "dolares_premio_pct": 0,
       "dolares_premio_amount": 0.0,
       "copay_clp": 0
@@ -8941,7 +8914,7 @@
       "url": "https://www.falabella.com/falabella-cl/product/80828937/notebook-asus-zenbook-14-oled-ux3405-intel-core-ultra-7-16gb-ram-512gb-ssd-16-3k-120hz-pantalla-touch",
       "image_url": "https://media.falabella.com/falabellaCL/80828937_01/public",
       "detected_at": "2026-11-27T15:40:24.536370+00:00",
-      "updated_at": "2026-12-07T08:05:18.537730+00:00",
+      "updated_at": "2026-12-07T08:10:28.089233+00:00",
       "dolares_premio_pct": 0,
       "dolares_premio_amount": 0.0,
       "copay_clp": 0
@@ -10372,7 +10345,7 @@
       "url": "https://www.mercadolibre.cl/p/MLC75621030?pdp_filters=official_store%3Aall",
       "image_url": "https://http2.mlstatic.com/D_Q_NP_2X_696731-MLA114850203135_072026-E.webp",
       "detected_at": "2026-12-04T13:55:30.874287+00:00",
-      "updated_at": "2026-12-07T08:05:19.339501+00:00",
+      "updated_at": "2026-12-07T08:10:28.823331+00:00",
       "dolares_premio_pct": 0,
       "dolares_premio_amount": 0.0,
       "copay_clp": 0
@@ -10648,33 +10621,6 @@
       "copay_clp": 0
     },
     {
-      "sku": "PAR-250654999",
-      "store": "Paris",
-      "title": "Parlante Portátil Inalámbrico ULT FIELD 3 Negro",
-      "brand": "Sony",
-      "category": "audio",
-      "alert_type": "FLASH",
-      "effective_price": 129990,
-      "current_price": 129990,
-      "card_price": null,
-      "normal_price": 199990,
-      "payment_type": "Todo Medio de Pago",
-      "previous_real_price": 199990,
-      "min_historical_price": 129990,
-      "real_drop_pct": 35.0,
-      "store_discount_pct": 35.0,
-      "savings_clp": 70000,
-      "reason": "Prioritario (Sony) con -35.0% (ahorro $70.000) · ⚠️ Sin cotejo externo (verificar precio real)",
-      "seller_name": "Paris",
-      "url": "https://www.paris.cl/parlante-portatil-inalambrico-ult-field-3-negro-250654999.html",
-      "image_url": "https://cl-dam-resizer.ecomm.cencosud.com/unsafe/adaptive-fit-in/792x1068/cl/paris/250654999/variant/6895e8408625abad02f661c1/images/376a9cc5-29f0-476a-970b-7be44f8279e2/250654999-0000-001.jpg",
-      "detected_at": "2026-12-07T07:55:28.537686+00:00",
-      "updated_at": "2026-12-07T07:55:28.537760+00:00",
-      "dolares_premio_pct": 0,
-      "dolares_premio_amount": 0.0,
-      "copay_clp": 0
-    },
-    {
       "sku": "KN-FALABELLA-155259869",
       "store": "Falabella",
       "title": "Zapatilla Hombre Samba OG 37",
@@ -10750,7 +10696,7 @@
       "url": "https://www.falabella.com/falabella-cl/product/prod103942535/Aud%C3%ADfonos-Bluetooth-Noise-Cancelling-WH-CH720N-Sony",
       "image_url": "https://media.falabella.com/falabellaCL/17431422_1/public",
       "detected_at": "2026-12-04T21:40:02.948522+00:00",
-      "updated_at": "2026-12-07T08:05:18.625706+00:00",
+      "updated_at": "2026-12-07T08:10:28.171521+00:00",
       "dolares_premio_pct": 0,
       "dolares_premio_amount": 0.0,
       "copay_clp": 0
@@ -11182,7 +11128,7 @@
       "url": "https://www.easy.cl/cafetera-electrica-ecm90-gris-3-litros-1527073/p",
       "image_url": "https://easycl.vteximg.com.br/arquivos/ids/7999352/1527073-0020-001.jpg?v=639246769228100000",
       "detected_at": "2026-12-05T15:25:24.604035+00:00",
-      "updated_at": "2026-12-07T08:05:20.394507+00:00",
+      "updated_at": "2026-12-07T08:10:29.852677+00:00",
       "dolares_premio_pct": 0,
       "dolares_premio_amount": 0.0,
       "copay_clp": 0
@@ -11452,7 +11398,7 @@
       "url": "https://www.pcfactory.cl/producto/58768-philips-audifonos-in-ear-philips-inalambricos-tat1108-negro",
       "image_url": "https://assets.pcfactory.cl/public/foto/58768/1.jpg?t=1794920835313",
       "detected_at": "2026-11-29T12:10:28.807347+00:00",
-      "updated_at": "2026-12-07T07:50:26.435228+00:00",
+      "updated_at": "2026-12-07T08:10:29.367192+00:00",
       "dolares_premio_pct": 0,
       "dolares_premio_amount": 0.0,
       "copay_clp": 0
@@ -11533,7 +11479,7 @@
       "url": "https://www.paris.cl/mouse-gamer-alambrico-g502-hero-negro-676748999.html",
       "image_url": "https://cl-dam-resizer.ecomm.cencosud.com/unsafe/adaptive-fit-in/792x1068/cl/paris/676748999/variant/69fe146290a13fe06bbae900/images/72e98096-0361-4ef6-bded-4dc7079a792c/676748999-0000-001.jpg",
       "detected_at": "2026-12-01T23:10:30.534490+00:00",
-      "updated_at": "2026-12-07T08:05:18.929342+00:00",
+      "updated_at": "2026-12-07T08:10:28.423768+00:00",
       "dolares_premio_pct": 0,
       "dolares_premio_amount": 0.0,
       "copay_clp": 0
@@ -11884,7 +11830,7 @@
       "url": "https://www.easy.cl/freidora-de-aire-eaf190-gris-11-litros-1527070/p",
       "image_url": "https://easycl.vteximg.com.br/arquivos/ids/7789432/1527070-0000-001.jpg?v=639232005196070000",
       "detected_at": "2026-12-06T07:25:21.121208+00:00",
-      "updated_at": "2026-12-07T08:05:20.251030+00:00",
+      "updated_at": "2026-12-07T08:10:29.940704+00:00",
       "dolares_premio_pct": 0,
       "dolares_premio_amount": 0.0,
       "copay_clp": 0
@@ -11992,7 +11938,7 @@
       "url": "https://www.paris.cl/cafetera-de-capsulas-citiz-platinum-y-milk-236202999.html",
       "image_url": "https://cl-dam-resizer.ecomm.cencosud.com/unsafe/adaptive-fit-in/792x1068/cl/paris/236202999/variant/69b7ee0c6bd4287cf8a070da/images/2c3175be-2b79-4569-b396-3612cc5484fc/236202999-0000-001.jpg",
       "detected_at": "2026-12-04T05:15:28.038404+00:00",
-      "updated_at": "2026-12-07T07:50:25.811730+00:00",
+      "updated_at": "2026-12-07T08:10:28.470634+00:00",
       "dolares_premio_pct": 0,
       "dolares_premio_amount": 0.0,
       "copay_clp": 0
@@ -12937,7 +12883,7 @@
       "url": "https://www.paris.cl/parlante-portatil-activo-eon-one-compact-351435999.html",
       "image_url": "https://cl-dam-resizer.ecomm.cencosud.com/unsafe/adaptive-fit-in/792x1068/cl/paris/351435999/variant/69946d634c00bcf9a2b40aca/images/e07ed5c8-82f7-41c9-9769-1ae929c9ee06/351435999-0000-001.jpg",
       "detected_at": "2026-12-04T15:15:33.537901+00:00",
-      "updated_at": "2026-12-07T07:50:25.733453+00:00",
+      "updated_at": "2026-12-07T08:10:28.372730+00:00",
       "dolares_premio_pct": 0,
       "dolares_premio_amount": 0.0,
       "copay_clp": 0
@@ -14935,7 +14881,7 @@
       "url": "https://www.paris.cl/mouse-inalambrico-hp-400-quiet-rosado-381345999.html",
       "image_url": "https://cl-dam-resizer.ecomm.cencosud.com/unsafe/adaptive-fit-in/792x1068/cl/paris/381345999/variant/69695e0604d22e15f59bdb80/images/45a3102c-563c-4ce3-ac47-67de859d0eaa/381345999-0000-001.jpg",
       "detected_at": "2026-11-26T16:50:21.935301+00:00",
-      "updated_at": "2026-12-07T08:05:18.942803+00:00",
+      "updated_at": "2026-12-07T08:10:28.436481+00:00",
       "dolares_premio_pct": 0,
       "dolares_premio_amount": 0.0,
       "copay_clp": 0
@@ -15070,7 +15016,7 @@
       "url": "https://www.pcfactory.cl/producto/57862-hyperx-mouse-hyperx-pulsefire-fuse-wireless--negro",
       "image_url": "https://assets.pcfactory.cl/public/foto/57862/1.jpg?t=1789060547404",
       "detected_at": "2026-11-27T07:10:34.311836+00:00",
-      "updated_at": "2026-12-07T07:50:26.575879+00:00",
+      "updated_at": "2026-12-07T08:10:29.465871+00:00",
       "dolares_premio_pct": 0,
       "dolares_premio_amount": 0.0,
       "copay_clp": 0
@@ -15421,7 +15367,7 @@
       "url": "https://simple.ripley.cl/mouse-inalambrico-logitech-2-m350-rosado-2000404894135p",
       "image_url": "https://rimage.ripley.cl/home.ripley/Attachment/WOP/1/2000404894135/full_image-2000404894135",
       "detected_at": "2026-12-02T13:25:33.962382+00:00",
-      "updated_at": "2026-12-07T08:05:19.242855+00:00",
+      "updated_at": "2026-12-07T08:10:28.723377+00:00",
       "dolares_premio_pct": 0,
       "dolares_premio_amount": 0.0,
       "copay_clp": 0
@@ -15502,7 +15448,7 @@
       "url": "https://www.mercadolibre.cl/p/MLC69558348?pdp_filters=official_store%3Aall",
       "image_url": "https://http2.mlstatic.com/D_Q_NP_2X_840915-MLA110633363212_052026-E.webp",
       "detected_at": "2026-12-07T03:55:37.297617+00:00",
-      "updated_at": "2026-12-07T08:05:19.674166+00:00",
+      "updated_at": "2026-12-07T08:10:29.101625+00:00",
       "dolares_premio_pct": 0,
       "dolares_premio_amount": 0.0,
       "copay_clp": 0
@@ -15907,7 +15853,7 @@
       "url": "https://www.paris.cl/cafetera-de-capsulas-piccolo-xs-negro-988027999.html",
       "image_url": "https://cl-dam-resizer.ecomm.cencosud.com/unsafe/adaptive-fit-in/792x1068/paris/988027999/variant/images/bfb6469c-5a77-4d3f-9fb2-c36e810319ba/988027999-0000-001.jpg",
       "detected_at": "2026-12-04T15:54:22.853061+00:00",
-      "updated_at": "2026-12-07T08:05:18.959787+00:00",
+      "updated_at": "2026-12-07T08:10:28.459704+00:00",
       "dolares_premio_pct": 0,
       "dolares_premio_amount": 0.0,
       "copay_clp": 0
@@ -16285,7 +16231,7 @@
       "url": "https://simple.ripley.cl/cafetera-nescafe-dolce-gusto-genio-s-2000382609264p",
       "image_url": "https://rimage.ripley.cl/home.ripley/Attachment/WOP/1/2000382609264/full_image-2000382609264.",
       "detected_at": "2026-12-07T05:00:37.621951+00:00",
-      "updated_at": "2026-12-07T08:00:33.546412+00:00",
+      "updated_at": "2026-12-07T08:10:28.754230+00:00",
       "dolares_premio_pct": 0,
       "dolares_premio_amount": 0.0,
       "copay_clp": 0
@@ -16366,7 +16312,7 @@
       "url": "https://simple.ripley.cl/audifonos-bluetooth-inalambricos-blik-essence600-80-hrs-2000406445106p",
       "image_url": "https://rimage.ripley.cl/home.ripley/Attachment/WOP/1/2000406445106/full_image-2000406445106",
       "detected_at": "2026-11-26T17:05:19.120235+00:00",
-      "updated_at": "2026-12-07T07:50:25.919866+00:00",
+      "updated_at": "2026-12-07T08:10:28.617767+00:00",
       "dolares_premio_pct": 0,
       "dolares_premio_amount": 0.0,
       "copay_clp": 0
@@ -16528,7 +16474,7 @@
       "url": "https://www.pcfactory.cl/producto/56628-logitech-audifonos-gamer-g321-logitech-negro",
       "image_url": "https://assets.pcfactory.cl/public/foto/56628/1.jpg?t=1782941345741",
       "detected_at": "2026-11-30T03:30:52.368561+00:00",
-      "updated_at": "2026-12-07T07:50:26.460597+00:00",
+      "updated_at": "2026-12-07T08:10:29.399765+00:00",
       "dolares_premio_pct": 0,
       "dolares_premio_amount": 0.0,
       "copay_clp": 0
@@ -16609,7 +16555,7 @@
       "url": "https://www.paris.cl/audifonos-bluetooth-tour-one-m3-mocha-457692999.html",
       "image_url": "https://cl-dam-resizer.ecomm.cencosud.com/unsafe/adaptive-fit-in/792x1068/cl/paris/457692999/variant/69d8e7debbe0a9aed7de9ca2/images/2690383d-2c48-4ae7-aadd-d4d3a663abb1/457692999-0000-001.jpg",
       "detected_at": "2026-12-03T03:25:30.008632+00:00",
-      "updated_at": "2026-12-07T07:50:25.696014+00:00",
+      "updated_at": "2026-12-07T08:10:28.327503+00:00",
       "dolares_premio_pct": 0,
       "dolares_premio_amount": 0.0,
       "copay_clp": 0
@@ -16771,7 +16717,7 @@
       "url": "https://www.winpy.cl/venta/kit-teclado-mouse-logitech-pop-icon-bluetooth-espanol-rosado/",
       "image_url": "",
       "detected_at": "2026-11-27T13:15:38.677170+00:00",
-      "updated_at": "2026-12-07T08:05:20.219072+00:00",
+      "updated_at": "2026-12-07T08:10:29.733127+00:00",
       "dolares_premio_pct": 0,
       "dolares_premio_amount": 0.0,
       "copay_clp": 0
@@ -17500,7 +17446,7 @@
       "url": "https://www.winpy.cl/venta/teclado-inalambrico-logitech-signature-slim-k950-bluetooth-dongle-espanol-blanco/",
       "image_url": "",
       "detected_at": "2026-12-06T13:50:24.433795+00:00",
-      "updated_at": "2026-12-07T08:00:34.540757+00:00",
+      "updated_at": "2026-12-07T08:10:29.312970+00:00",
       "dolares_premio_pct": 0,
       "dolares_premio_amount": 0.0,
       "copay_clp": 0
@@ -17743,7 +17689,7 @@
       "url": "https://www.winpy.cl/venta/teclado-logitech-pebble-keys-2-k380s-bluetooth-espanol-grafito/",
       "image_url": "",
       "detected_at": "2026-11-28T13:25:25.318236+00:00",
-      "updated_at": "2026-12-07T08:00:34.537939+00:00",
+      "updated_at": "2026-12-07T08:10:29.310831+00:00",
       "dolares_premio_pct": 0,
       "dolares_premio_amount": 0.0,
       "copay_clp": 0
@@ -17770,7 +17716,7 @@
       "url": "https://simple.ripley.cl/mouse-gaming-logitech-g203-lightsync-negro-2000381188340p",
       "image_url": "https://home.ripley.cl/store/Attachment/WOP/D345/2000381188340/2000381188340_2.jpg",
       "detected_at": "2026-12-05T12:35:21.932546+00:00",
-      "updated_at": "2026-12-07T08:05:19.257500+00:00",
+      "updated_at": "2026-12-07T08:10:28.742552+00:00",
       "dolares_premio_pct": 0,
       "dolares_premio_amount": 0.0,
       "copay_clp": 0
@@ -17797,7 +17743,7 @@
       "url": "https://www.pcfactory.cl/producto/48501-hyperx-mouse-gamer-alambrico-hyperx-pulsefire-haste-2--negro",
       "image_url": "https://assets.pcfactory.cl/public/foto/48501/1.jpg?t=1753909293202",
       "detected_at": "2026-12-03T03:55:30.402438+00:00",
-      "updated_at": "2026-12-07T07:50:26.571384+00:00",
+      "updated_at": "2026-12-07T08:10:29.460020+00:00",
       "dolares_premio_pct": 0,
       "dolares_premio_amount": 0.0,
       "copay_clp": 0
@@ -18391,7 +18337,7 @@
       "url": "https://www.easy.cl/maquina-de-cafe-cfn802eu-18-litros-negro-1530567/p",
       "image_url": "https://easycl.vteximg.com.br/arquivos/ids/5311728/1530567-0000-001.jpg?v=639201714273630000",
       "detected_at": "2026-12-07T08:05:20.410874+00:00",
-      "updated_at": "2026-12-07T08:05:20.410915+00:00",
+      "updated_at": "2026-12-07T08:10:29.829215+00:00",
       "dolares_premio_pct": 0,
       "dolares_premio_amount": 0.0,
       "copay_clp": 0
