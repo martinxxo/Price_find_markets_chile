@@ -18,6 +18,8 @@ Registro histórico completo de todas las mejoras arquitectónicas, reglas de ne
   - Antes de disparar una alerta `GLITCH`, realiza una verificación rápida (`timeout=5s`, *fail-open* ante WAF) sobre la URL del producto para descartar SKUs fantasma (`HTTP 404/410` o `schema.org/OutOfStock`).
 - **Modo Centinela Local de Baja Latencia (`--mode watch` / `--watch --interval 90` en `src/main.py`):**
   - Permite ejecutar el radar en bucle continuo desde IP residencial chilena cada `60–90 segundos` sin depender de la cola ni de las IPs estadounidenses de GitHub Actions.
+- **Auto-`VACUUM` Preventivo de SQLite (`auto_compact_if_needed` en `src/storage.py` y `src/main.py`):**
+  - Al finalizar cada escaneo, si `data/prices.db` supera los **`70 MB`** (`auto_vacuum_threshold_mb: 70`), purga automáticamente productos no vistos en más de `90 días`, recorta historiales sobrantes y ejecuta `VACUUM` para mantenerse siempre lejos del límite de `100 MB` de GitHub sin intervención manual.
 
 ---
 

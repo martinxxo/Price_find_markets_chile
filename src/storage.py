@@ -333,9 +333,28 @@ class PriceStorage:
                     (snapshot.sku, snapshot.sku),
                 )
 
-    def compact_database(self, keep_history_per_sku: int = 10) -> None:
-        """Trim excess price_history, delete orphan rows, and VACUUM to keep DB compact."""
+    def compact_database(
+        self,
+        keep_history_per_sku: int = 10,
+        prune_unseen_days: int = 90,
+    ) -> dict[str, int]:
+        """Prune ancient unseen products, trim excess price_history, delete orphans, and VACUUM."""
+        from datetime import datetime, timedelta, timezone
+
+        pruned_products = 0
         with self.conn:
+            if prune_unseen_days > 0:
+                cutoff = (datetime.now(timezone.utc) - timedelta(days=prune_unseen_days)).isoformat()
+                cur = self.conn.execute(
+                    """
+                    DELETE FROM products
+                    WHERE updated_at < ?
+                      AND sku NOT IN (SELECT sku FROM active_deals)
+                    """,
+                    (cutoff,),
+                )
+                pruned_products = max(0, cur.rowcount)
+
             self.conn.execute(
                 "DELETE FROM price_history WHERE sku NOT IN (SELECT sku FROM products)"
             )
@@ -353,6 +372,30 @@ class PriceStorage:
                 (keep_history_per_sku,),
             )
         self.conn.execute("VACUUM")
+        return {"pruned_products": pruned_products}
+
+    def auto_compact_if_needed(
+        self,
+        max_db_mb: float = 70.0,
+        keep_history_per_sku: int = 10,
+        prune_unseen_days: int = 90,
+    ) -> Optional[dict[str, float | int]]:
+        """Run compact_database + VACUUM automatically when the SQLite file exceeds max_db_mb."""
+        if max_db_mb <= 0 or not self.db_path.exists():
+            return None
+        size_before_mb = self.db_path.stat().st_size / (1024 * 1024)
+        if size_before_mb < max_db_mb:
+            return None
+        stats = self.compact_database(
+            keep_history_per_sku=keep_history_per_sku,
+            prune_unseen_days=prune_unseen_days,
+        )
+        size_after_mb = self.db_path.stat().st_size / (1024 * 1024)
+        return {
+            "before_mb": round(size_before_mb, 2),
+            "after_mb": round(size_after_mb, 2),
+            "pruned_products": stats["pruned_products"],
+        }
 
     def get_median_historical_price(self, sku: str) -> Optional[int]:
         """Compute spike-resistant median price from recent price_history observations."""

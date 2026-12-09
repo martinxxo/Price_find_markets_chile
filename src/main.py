@@ -279,6 +279,22 @@ def run_live_scan(
                 ttl_minutes,
             )
 
+    max_db_mb = float(settings.get("auto_vacuum_threshold_mb", 70))
+    prune_days = int(settings.get("auto_vacuum_prune_unseen_days", 90))
+    compact_stats = storage.auto_compact_if_needed(
+        max_db_mb=max_db_mb,
+        prune_unseen_days=prune_days,
+    )
+    if compact_stats:
+        logger.info(
+            "Auto-VACUUM triggered (>= %.1f MB): %.2f MB -> %.2f MB (pruned %d unseen products > %dd).",
+            max_db_mb,
+            compact_stats["before_mb"],
+            compact_stats["after_mb"],
+            compact_stats["pruned_products"],
+            prune_days,
+        )
+
     return alerts
 
 

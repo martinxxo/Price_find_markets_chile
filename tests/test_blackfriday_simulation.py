@@ -733,6 +733,12 @@ class TestBlackFridaySimulation(unittest.TestCase):
                 remaining = [d["sku"] for d in storage.get_active_deals()]
                 self.assertEqual(remaining, ["FAL-MISSING-ZERO-RTX"])
 
+                # 5. Auto-VACUUM triggers when DB exceeds threshold and skips when below threshold
+                self.assertIsNone(storage.auto_compact_if_needed(max_db_mb=70.0))
+                compact_res = storage.auto_compact_if_needed(max_db_mb=0.001, prune_unseen_days=90)
+                self.assertIsNotNone(compact_res)
+                self.assertIn("after_mb", compact_res)
+
     def test_telegram_notify_categories_filter_and_new_categories(self) -> None:
         """Verify Telegram notifications fire for all requested categories (incl. watches/perfumes/apparel/hogar) and skip unrequested ones."""
         settings = load_settings("config/settings.json")
