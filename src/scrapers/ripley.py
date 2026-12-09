@@ -20,10 +20,15 @@ RIPLEY_1P_STORE_ID = 18
 
 RIPLEY_DIRECT_URLS = [
     ("notebooks", "https://simple.ripley.cl/tecno/computacion/notebooks?s=mdco"),
+    ("notebooks", "https://simple.ripley.cl/tecno/computacion/notebooks?s=mdco&orderBy=price_asc"),
     ("celulares", "https://simple.ripley.cl/search/smartphone?s=mdco"),
+    ("celulares", "https://simple.ripley.cl/search/smartphone?s=mdco&orderBy=price_asc"),
     ("consolas", "https://simple.ripley.cl/search/consola?s=mdco"),
+    ("consolas", "https://simple.ripley.cl/search/consola?s=mdco&orderBy=price_asc"),
     ("tv", "https://simple.ripley.cl/tecno/television/smart-tv?s=mdco"),
+    ("tv", "https://simple.ripley.cl/tecno/television/smart-tv?s=mdco&orderBy=price_asc"),
     ("audio", "https://simple.ripley.cl/tecno/audio-y-musica/audifonos?s=mdco"),
+    ("audio", "https://simple.ripley.cl/tecno/audio-y-musica/audifonos?s=mdco&orderBy=price_asc"),
     ("audio", "https://simple.ripley.cl/search/parlante?s=mdco"),
     ("audio", "https://simple.ripley.cl/search/tocadiscos?s=mdco"),
     ("componentes", "https://simple.ripley.cl/tecno/computacion/proyectores-y-monitores?s=mdco"),

@@ -7,6 +7,8 @@ Registro histórico completo de todas las mejoras arquitectónicas, reglas de ne
 ## [v2.5.0] — 2026-12-09 · Motor Cazador de Glitches v2 (Menor Precio, Valor Intrínseco, TTL Anti-Zombis y Modo Centinela)
 - **Barrido directo por `Menor Precio` (`price ASC`) en tiendas clave (`falabella.py`, `tienda_travel.py`, `blackfriday_stores.py`):**
   - **Falabella 1P:** Incorporado filtro nativo `f.derived.variant.sellerId=FALABELLA` (100% productos vendidos por Falabella, triplicando el rendimiento útil por página) + segunda pasada ordenada por `sortBy=derived.price.search,asc` para capturar errores de precio enterrados fuera de la Página 1 de "Recomendados".
+  - **Paris 1P (API JSON Directa):** Conectado el endpoint oficial de búsqueda de Paris (`be-paris-backend-cl-ms-api.ccom.paris.cl/products/`) con filtro `isMarketplace: false` (100% vendido por Paris) y ordenamiento servidor `sortBy: "price asc"` en 10 categorías clave.
+  - **Ripley 1P:** Incorporada segunda pasada SSR `orderBy=price_asc` en notebooks, celulares, consolas, Smart TVs y audio.
   - **Tienda Travel:** Incorporado barrido `Ns=sku.activePrice|0` con piso mínimo por categoría (`Nf=sku.activePrice|GT <piso>`) en celulares, TV, audio, consolas, electrodomésticos, perfumes y ropa de hombre.
   - **30+ Tiendas Oficiales 1P (`blackfriday_stores.py`):** Agregado barrido `ordering=normal_price` (Todo Medio de Pago) sobre notebooks, celulares, consolas, Smart TVs, monitores, GPUs, tablets y cafeteras, incluyendo Paris, Ripley y Falabella 1P como respaldo adicional.
 - **Detector de Valor Intrínseco por Especificaciones (`estimate_intrinsic_min_value` en `src/detector.py`):**

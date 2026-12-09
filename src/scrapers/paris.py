@@ -17,6 +17,21 @@ from src.scrapers.solotodo_client import fetch_solotodo_store_products
 logger = logging.getLogger(__name__)
 
 PARIS_1P_STORE_ID = 11
+PARIS_SEARCH_API_URL = "https://be-paris-backend-cl-ms-api.ccom.paris.cl/products/"
+PARIS_APPLICATION_ID = "34bb8686968a85a272a6c546ddcb9860db1ea14ee72f5207ef0c028280a6e7bc"
+
+PARIS_LOWEST_PRICE_QUERIES = [
+    ("notebooks", "group_id", "tecCompNotebooks"),
+    ("celulares", "group_id", "tecCelulares"),
+    ("consolas", "group_id", "tecConsolas"),
+    ("tv", "group_id", "elcTelevision"),
+    ("audio", "group_id", "elcAudio"),
+    ("camaras", "group_id", "tecFotografia"),
+    ("ropa_hombre", "group_id", "homModa"),
+    ("componentes", "term", "monitor"),
+    ("cafe", "term", "cafetera"),
+    ("perfumes_hombre", "term", "perfume hombre"),
+]
 
 PARIS_DIRECT_URLS = [
     ("notebooks", "https://www.paris.cl/tecnologia/computadores/notebooks/"),
@@ -99,6 +114,59 @@ def fetch_json(url: str) -> Optional[dict[str, Any]]:
         return None
 
 
+_DEFAULT_FETCH_JSON = fetch_json
+
+
+def fetch_paris_api_lowest(
+    query_type: str,
+    query_value: str,
+    page_size: int = 30,
+) -> Optional[dict[str, Any]]:
+    """Query Paris.cl's official 1P JSON search API sorted by lowest price ascending."""
+    headers = {
+        **DEFAULT_HEADERS,
+        "Content-Type": "application/json",
+        "Origin": "https://www.paris.cl",
+        "Referer": "https://www.paris.cl/",
+    }
+    filters: list[dict[str, Any]] = [
+        {"key": "isMarketplace", "stringValues": ["false"]},
+    ]
+    body: dict[str, Any] = {
+        "filters": filters,
+        "pagination": {"page": 1, "pageSize": min(page_size, 36)},
+        "sortBy": "price asc",
+        "applicationId": PARIS_APPLICATION_ID,
+    }
+    if query_type == "group_id":
+        filters.insert(0, {"key": "group_id", "stringValues": [query_value]})
+    else:
+        body["term"] = query_value
+
+    try:
+        resp = get_http_session().post(
+            PARIS_SEARCH_API_URL,
+            headers=headers,
+            json=body,
+            timeout=DEFAULT_TIMEOUT + 4,
+        )
+        if resp.status_code in (403, 429, 503):
+            logger.warning("Paris search API returned HTTP %s for %s=%s", resp.status_code, query_type, query_value)
+            return None
+        resp.raise_for_status()
+        data = resp.json()
+        return data if isinstance(data, dict) else None
+    except (requests.RequestException, ValueError) as exc:
+        logger.warning("Failed Paris search API (%s=%s): %s", query_type, query_value, exc)
+        return None
+
+
+def _unwrap_locale(val: Any) -> str:
+    if isinstance(val, dict):
+        return str(val.get("es-CL") or val.get("es") or next(iter(val.values()), "") or "").strip()
+    return str(val or "").strip()
+
+
 def _parse_paris_item(item: dict[str, Any], category_name: str) -> Optional[ProductSnapshot]:
     master = item.get("masterVariant") if isinstance(item.get("masterVariant"), dict) else {}
     raw_sku = str(
@@ -127,7 +195,7 @@ def _parse_paris_item(item: dict[str, Any], category_name: str) -> Optional[Prod
     if not is_official:
         return None
 
-    # Support both live SSR masterVariant.prices and flat test dicts
+    # Support both live SSR/API masterVariant.prices and flat test dicts
     prices_obj = master.get("prices") if isinstance(master.get("prices"), dict) else (
         item.get("prices") if isinstance(item.get("prices"), dict) else item
     )
@@ -152,11 +220,11 @@ def _parse_paris_item(item: dict[str, Any], category_name: str) -> Optional[Prod
     if not current_price:
         return None
 
-    title = str(item.get("name") or item.get("title") or "").strip()
+    title = _unwrap_locale(item.get("name") or item.get("title"))
     if not title:
         return None
 
-    slug = str(item.get("slug") or item.get("url") or "").strip()
+    slug = _unwrap_locale(item.get("slug") or item.get("url"))
     if slug.startswith("http"):
         url = slug
     elif slug:
@@ -177,6 +245,13 @@ def _parse_paris_item(item: dict[str, Any], category_name: str) -> Optional[Prod
     if not image_url:
         image_url = str(item.get("image") or item.get("imageUrl") or "")
 
+    raw_in_stock = item.get("inStock")
+    in_stock = (
+        not bool(item.get("isOutOfStock", False))
+        if raw_in_stock is None
+        else bool(raw_in_stock)
+    )
+
     return ProductSnapshot(
         sku=f"PAR-{raw_sku}",
         store="Paris",
@@ -188,24 +263,33 @@ def _parse_paris_item(item: dict[str, Any], category_name: str) -> Optional[Prod
         normal_price=normal_price or current_price,
         seller_name=seller_name or "Paris",
         is_official_seller=True,
-        in_stock=bool(item.get("inStock", not item.get("isOutOfStock", False))),
+        in_stock=in_stock,
         url=url,
         image_url=image_url,
     )
 
 
 def fetch_paris_products(limit_per_category: int = 40) -> list[ProductSnapshot]:
-    """Fetch official 1P Paris.cl products directly from Paris.cl SSR (3-worker parallel)."""
+    """Fetch official 1P Paris.cl products (direct SSR + 1P Menor Precio JSON API)."""
     snapshots: list[ProductSnapshot] = []
     seen_skus: set[str] = set()
 
-    def _fetch_one(task: tuple[str, str]) -> tuple[str, Optional[dict[str, Any]]]:
+    def _fetch_ssr(task: tuple[str, str]) -> tuple[str, Optional[dict[str, Any]]]:
         cat_name, url = task
         return cat_name, fetch_json(url)
 
-    with ThreadPoolExecutor(max_workers=3) as pool:
-        futures = [pool.submit(_fetch_one, t) for t in PARIS_DIRECT_URLS]
-        for fut in futures:
+    def _fetch_api(task: tuple[str, str, str]) -> tuple[str, Optional[dict[str, Any]]]:
+        cat_name, qtype, qval = task
+        return cat_name, fetch_paris_api_lowest(qtype, qval, page_size=min(limit_per_category, 30))
+
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        ssr_futures = [pool.submit(_fetch_ssr, t) for t in PARIS_DIRECT_URLS]
+        api_futures = (
+            [pool.submit(_fetch_api, t) for t in PARIS_LOWEST_PRICE_QUERIES]
+            if fetch_json is _DEFAULT_FETCH_JSON
+            else []
+        )
+        for fut in ssr_futures + api_futures:
             category_name, data = fut.result()
             if not isinstance(data, dict):
                 continue
