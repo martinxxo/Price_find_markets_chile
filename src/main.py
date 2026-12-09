@@ -6,6 +6,7 @@ import argparse
 from concurrent.futures import ThreadPoolExecutor, as_completed
 import logging
 from pathlib import Path
+import time
 from typing import Callable, Iterable, Optional
 
 from src.config_loader import load_settings, load_watchlist
@@ -17,6 +18,7 @@ from src.price_reference import CrossStoreReferenceEngine
 from src.scrapers.blackfriday_stores import fetch_blackfriday_stores_products
 from src.scrapers.demo_data import get_demo_pass_one, get_demo_pass_two
 from src.scrapers.falabella import fetch_falabella_products
+from src.scrapers.http_client import verify_live_product_in_stock
 from src.scrapers.knasta import fetch_knasta_products
 from src.scrapers.mercadolibre import fetch_mercadolibre_products
 from src.scrapers.paris import fetch_paris_products
@@ -50,6 +52,7 @@ def process_snapshots(
     official_seller_only: bool = True,
     reference_engine: Optional[CrossStoreReferenceEngine] = None,
     telegram_notify_categories: Optional[set[str]] = None,
+    verify_glitch_stock: bool = False,
 ) -> list[DealAlert]:
     """Filter, validate against market, evaluate, persist, and notify product snapshots."""
     alerts: list[DealAlert] = []
@@ -105,6 +108,15 @@ def process_snapshots(
                 market_reference=market_ref,
                 median_historical_price=median_price,
             )
+
+            # Fast live PDP stock check ONLY for candidate GLITCHes to eliminate phantom sold-out SKUs
+            if (
+                alert is not None
+                and alert.alert_type == "GLITCH"
+                and verify_glitch_stock
+                and not verify_live_product_in_stock(snapshot.url)
+            ):
+                alert = None
 
             storage.upsert_product(snapshot, existing=prev, existing_loaded=True)
 
@@ -246,7 +258,7 @@ def run_live_scan(
         else None
     )
 
-    return process_snapshots(
+    alerts = process_snapshots(
         all_snapshots,
         storage=storage,
         detector=detector,
@@ -254,21 +266,45 @@ def run_live_scan(
         official_seller_only=settings.get("official_seller_only", True),
         reference_engine=ref_engine,
         telegram_notify_categories=tg_cats,
+        verify_glitch_stock=bool(settings.get("verify_glitch_stock_live", True)),
     )
+
+    ttl_minutes = int(settings.get("active_deal_ttl_minutes", 45))
+    if ttl_minutes > 0 and len(all_snapshots) >= 500:
+        pruned = storage.prune_stale_active_deals(max_age_minutes=ttl_minutes)
+        if pruned:
+            logger.info(
+                "Pruned %d stale/sold-out active deals older than %d min.",
+                pruned,
+                ttl_minutes,
+            )
+
+    return alerts
 
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="ChileDeals Radar CLI")
     parser.add_argument(
         "--mode",
-        choices=("scan", "demo"),
+        choices=("scan", "demo", "watch"),
         default="scan",
-        help="Execution mode: 'scan' for live stores, 'demo' for two-pass simulation.",
+        help="Execution mode: 'scan' for single live pass, 'watch' for continuous sentinel loop, 'demo' for simulation.",
     )
     parser.add_argument(
         "--demo",
         action="store_true",
         help="Shortcut for --mode demo.",
+    )
+    parser.add_argument(
+        "--watch",
+        action="store_true",
+        help="Shortcut for --mode watch (continuous low-latency local sentinel).",
+    )
+    parser.add_argument(
+        "--interval",
+        type=int,
+        default=90,
+        help="Seconds to sleep between live scans in --watch mode (minimum 30s).",
     )
     parser.add_argument(
         "--test-telegram",
@@ -290,7 +326,12 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
 
 def main(argv: list[str] | None = None) -> int:
     args = parse_args(argv)
-    mode = "demo" if args.demo else args.mode
+    if getattr(args, "watch", False):
+        mode = "watch"
+    elif args.demo:
+        mode = "demo"
+    else:
+        mode = args.mode
 
     settings = load_settings()
     watchlist = load_watchlist()
@@ -302,6 +343,35 @@ def main(argv: list[str] | None = None) -> int:
 
     detector = DealDetector(settings=settings, watchlist=watchlist)
     with PriceStorage(db_path=Path(args.db_path)) as storage:
+        if mode == "watch":
+            interval_sec = max(30, int(getattr(args, "interval", 90)))
+            logger.info(
+                "Starting Local Sentinel Watch Mode (interval=%ds). Press Ctrl+C to stop.",
+                interval_sec,
+            )
+            cycle = 0
+            try:
+                while True:
+                    cycle += 1
+                    t0 = time.perf_counter()
+                    alerts = run_live_scan(
+                        settings=settings,
+                        storage=storage,
+                        detector=detector,
+                        notifier=notifier,
+                    )
+                    payload = export_web_feed(storage, output_path=args.output_json, mode="scan")
+                    elapsed = time.perf_counter() - t0
+                    print(
+                        f"\n[Watch ciclo #{cycle} | {elapsed:.1f}s] {len(alerts)} alertas nuevas | "
+                        f"{payload['total_active_deals']} activas en {args.output_json} "
+                        f"(próximo barrido en {interval_sec}s)"
+                    )
+                    time.sleep(interval_sec)
+            except KeyboardInterrupt:
+                logger.info("Local Sentinel Watch Mode stopped by user.")
+                return 0
+
         if mode == "demo":
             alerts = run_demo(
                 storage=storage,

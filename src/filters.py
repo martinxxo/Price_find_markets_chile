@@ -71,6 +71,15 @@ BLOCKED_KEYWORDS = (
     "control gamer ps5",
     "control inalambrico ps5",
     "control wireless",
+    "pro controller",
+    "controller",
+    "joystick",
+    "gamepad",
+    "mando ps5",
+    "mando ps4",
+    "mando xbox",
+    "mando switch",
+    "mando inalambrico",
     "dualsense",
     "joy-con",
     "joycon",
@@ -108,6 +117,20 @@ BLOCKED_KEYWORDS = (
     "gta 6",
     "final fantasy",
     "ghost of yotei",
+    "death stranding",
+    "elden ring",
+    "call of duty",
+    "black ops",
+    "hogwarts legacy",
+    "resident evil",
+    "assassins creed",
+    "silent hill",
+    "cyberpunk",
+    "astro bot",
+    "mortal kombat",
+    "street fighter",
+    "tekken",
+    "monster hunter",
     "mujer",
     "mujeres",
     "femenina",
@@ -224,6 +247,16 @@ def _strip_accents(text: str) -> str:
     return "".join(ch for ch in normalized if not unicodedata.combining(ch))
 
 
+_CONSOLE_MENTION_RE = re.compile(
+    r"\b(?:ps5|ps4|playstation\s*[45]|xbox\s*(?:series|one)|nintendo\s*switch|nsw)\b",
+    flags=re.IGNORECASE,
+)
+_CONSOLE_HARDWARE_RE = re.compile(
+    r"\b(?:consola|consolas|slim|oled|\d+\s*(?:gb|tb)|audifono|audifonos|auricular|headset|monitor|tv|televisor|ssd|nvme)\b",
+    flags=re.IGNORECASE,
+)
+
+
 def contains_blocked_keyword(title: str) -> bool:
     """Return True if the product title indicates an accessory or used/refurbished item."""
     if not title:
@@ -233,7 +266,12 @@ def contains_blocked_keyword(title: str) -> bool:
     # strip the trailing bundle accessory clause before checking blocked accessory keywords.
     if _MAIN_DEVICE_PREFIX_RE.match(clean_title) and "+" in clean_title:
         clean_title = _BUNDLE_ACCESSORY_RE.sub("", clean_title)
-    return bool(_BLOCKED_PATTERN.search(clean_title))
+    if _BLOCKED_PATTERN.search(clean_title):
+        return True
+    # Standalone PS5/PS4/Switch/Xbox mentions without console hardware markers are games or console accessories
+    if _CONSOLE_MENTION_RE.search(clean_title) and not _CONSOLE_HARDWARE_RE.search(clean_title):
+        return True
+    return False
 
 
 def is_valid_official_tech_product(

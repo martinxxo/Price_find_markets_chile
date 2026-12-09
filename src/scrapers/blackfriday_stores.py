@@ -38,6 +38,9 @@ BLACKFRIDAY_STORES: dict[int, tuple[str, str, bool]] = {
     201: ("Casa Royal", "CRY", True),
     4616: ("Tienda Fensa", "FEN", True),
     # Retail / Supermarkets / Home Improvement (use normal_price to exclude store cards like Lider/CMR/Abcvisa)
+    11: ("Paris", "PAR", False),
+    18: ("Ripley", "RIP", False),
+    9: ("Falabella", "FAL", False),
     43: ("Lider", "LID", False),
     3956: ("Lider Supermercado", "LIDS", False),
     170: ("Tottus", "TOT", False),
@@ -54,6 +57,7 @@ BLACKFRIDAY_CATEGORIES: list[tuple[str, int, int]] = [
     ("notebooks", 1, 60),
     ("celulares", 6, 60),
     ("consolas", 33, 50),
+    ("tv", 11, 50),                # Televisores (Glitch-only)
     ("componentes", 4, 60),        # Monitores
     ("audio", 50, 60),             # Audífonos y Headsets
     ("audio", 25, 60),             # Equipos de audio y parlantes
@@ -68,11 +72,24 @@ BLACKFRIDAY_CATEGORIES: list[tuple[str, int, int]] = [
     ("electrodomesticos", 17, 40), # Hornos y Microondas
 ]
 
+# High-value categories swept by LOWEST PRICE ASCENDING across all 30+ 1P stores to catch deep-page glitches
+LOWEST_PRICE_SWEEP_CATEGORIES: list[tuple[str, int, int]] = [
+    ("notebooks", 1, 45),
+    ("celulares", 6, 45),
+    ("consolas", 33, 35),
+    ("tv", 11, 45),
+    ("componentes", 4, 45),
+    ("componentes", 2, 35),
+    ("notebooks", 14, 40),
+    ("cafe", 219, 40),
+]
+
 
 def _fetch_category_batch(
     category_name: str,
     category_id: int,
     page_size: int,
+    ordering: str = "-last_pricing_update",
 ) -> tuple[str, list[dict[str, Any]]]:
     params: list[tuple[str, Any]] = [("stores", sid) for sid in BLACKFRIDAY_STORES]
     params.extend(
@@ -80,7 +97,7 @@ def _fetch_category_batch(
             ("categories", category_id),
             ("is_visible", "true"),
             ("is_available", "true"),
-            ("ordering", "-last_pricing_update"),
+            ("ordering", ordering),
             ("page_size", page_size),
         ]
     )
@@ -91,15 +108,19 @@ def _fetch_category_batch(
 
 
 def fetch_blackfriday_stores_products() -> list[ProductSnapshot]:
-    """Concurrently fetch products across 25+ Black Friday Chile official stores."""
+    """Concurrently fetch recent updates + lowest-price ascending sweeps across 30+ official 1P stores."""
     snapshots: list[ProductSnapshot] = []
     seen_skus: set[str] = set()
 
     with ThreadPoolExecutor(max_workers=6) as pool:
         futures = [
-            pool.submit(_fetch_category_batch, cat_name, cat_id, page_size)
+            pool.submit(_fetch_category_batch, cat_name, cat_id, page_size, "-last_pricing_update")
             for cat_name, cat_id, page_size in BLACKFRIDAY_CATEGORIES
         ]
+        futures.extend(
+            pool.submit(_fetch_category_batch, cat_name, cat_id, page_size, "normal_price")
+            for cat_name, cat_id, page_size in LOWEST_PRICE_SWEEP_CATEGORIES
+        )
         for fut in as_completed(futures):
             category_name, items = fut.result()
             for item in items:

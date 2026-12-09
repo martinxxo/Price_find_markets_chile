@@ -62,15 +62,21 @@ def _extract_prices(price_entries: list[dict[str, Any]]) -> tuple[Optional[int],
     return current_price, None, normal_price
 
 
-def fetch_json(url: str, page: int = 1) -> Optional[dict[str, Any]]:
+def fetch_json(
+    url: str,
+    page: int = 1,
+    extra_params: Optional[dict[str, Any]] = None,
+) -> Optional[dict[str, Any]]:
     """Fetch a Falabella category page and extract its embedded __NEXT_DATA__ results."""
     headers = dict(DEFAULT_HEADERS)
     headers["Accept"] = "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8"
     try:
-        req_params = {"page": page} if page > 1 else None
+        req_params: dict[str, Any] = dict(extra_params or {})
+        if page > 1:
+            req_params["page"] = page
         resp = get_http_session().get(
             url,
-            params=req_params,
+            params=req_params or None,
             headers=headers,
             timeout=DEFAULT_TIMEOUT + 6,
         )
@@ -90,18 +96,38 @@ def fetch_json(url: str, page: int = 1) -> Optional[dict[str, Any]]:
 
 
 def fetch_falabella_products(pages_per_category: int = 1) -> list[ProductSnapshot]:
-    """Fetch 1P official Falabella Chile technology listings concurrently (3 workers)."""
+    """Fetch 1P official Falabella listings: featured 1P + lowest-price 1P sweep to catch hidden glitches."""
     snapshots: list[ProductSnapshot] = []
     seen_skus: set[str] = set()
 
-    tasks = [
-        (category_name, category_url, page)
-        for category_name, category_url in CATEGORY_URLS.items()
-        for page in range(1, pages_per_category + 1)
-    ]
+    # Pass A: 1P official featured listings (100% 1P yield instead of 3P noise)
+    # Pass B: 1P official sorted by lowest price ascending (surfaces mispriced items from deep pages!)
+    tasks: list[tuple[str, str, int, Optional[dict[str, Any]]]] = []
+    for category_name, category_url in CATEGORY_URLS.items():
+        for page in range(1, pages_per_category + 1):
+            tasks.append((category_name, category_url, page, {"f.derived.variant.sellerId": "FALABELLA"}))
+        tasks.append(
+            (
+                category_name,
+                category_url,
+                1,
+                {
+                    "f.derived.variant.sellerId": "FALABELLA",
+                    "sortBy": "derived.price.search,asc",
+                },
+            )
+        )
 
-    def _fetch_one(task: tuple[str, str, int]) -> tuple[str, Optional[dict[str, Any]]]:
-        cat_name, cat_url, pg = task
+    def _fetch_one(
+        task: tuple[str, str, int, Optional[dict[str, Any]]]
+    ) -> tuple[str, Optional[dict[str, Any]]]:
+        cat_name, cat_url, pg, params = task
+        if params:
+            try:
+                return cat_name, fetch_json(cat_url, page=pg, extra_params=params)
+            except TypeError:
+                # Backward compatibility when tests mock fetch_json(url, page=1)
+                return cat_name, fetch_json(cat_url, page=pg)
         return cat_name, fetch_json(cat_url, page=pg)
 
     with ThreadPoolExecutor(max_workers=3) as pool:

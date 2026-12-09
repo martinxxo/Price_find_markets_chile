@@ -507,6 +507,18 @@ class PriceStorage:
         with self._maybe_commit_ctx():
             self.conn.execute("DELETE FROM active_deals WHERE sku = ?", (sku,))
 
+    def prune_stale_active_deals(self, max_age_minutes: int = 45) -> int:
+        """Expire zombie active_deals that were not refreshed in recent scans (sold out or removed)."""
+        from datetime import datetime, timedelta, timezone
+
+        cutoff = (datetime.now(timezone.utc) - timedelta(minutes=max(5, max_age_minutes))).isoformat()
+        with self.conn:
+            cur = self.conn.execute(
+                "DELETE FROM active_deals WHERE updated_at < ?",
+                (cutoff,),
+            )
+            return int(cur.rowcount or 0)
+
     def get_reference_price(self, query_key: str) -> Optional[dict[str, Any]]:
         """Fetch a cached cross-store market reference price."""
         row = self.conn.execute(

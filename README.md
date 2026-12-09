@@ -1,8 +1,10 @@
 # ChileDeals Radar 🇨🇱📡
 
-Plataforma 100% gratuita (costo **$0**) para detectar **errores de precio (glitches)**, **ofertas flash reales** y **alertas de Lista VIP** en el retail oficial chileno (**Falabella, Paris, Ripley y MercadoLibre Tiendas Oficiales**), enfocada en **Tecnología y Gaming**.
+Plataforma 100% gratuita (costo **$0**) para detectar **errores de precio (glitches con margen real)**, **ofertas flash verificadas contra el mercado**, **canjes Dólares Premio (Tienda Travel)** y **alertas de Lista VIP** en **30+ tiendas oficiales 1P de Chile** (**Tienda Travel, Falabella, Paris, Ripley, MercadoLibre Tiendas Oficiales, PC Factory, Winpy, Lider, Easy, Sodimac, ABC y más**), estrictamente con **Todo Medio de Pago** (excluyendo precios exclusivos con tarjeta de tienda).
 
-Funciona 24/7 en la nube usando **GitHub Actions** (sin tener tu PC encendido), envía alertas instantáneas a tu celular por **Telegram** y publica un **sitio web público gratuito en GitHub Pages** para que cualquier persona pueda ver las ofertas sin instalar nada ni usar Telegram.
+Funciona 24/7 en la nube usando **GitHub Actions** (o en **Modo Centinela Local `--watch`** de baja latencia desde IP chilena), envía alertas instantáneas con foto a **Telegram** y publica un **dashboard web en GitHub Pages**.
+
+📄 **Historial completo de versiones y mejoras:** ver [`CHANGELOG.md`](CHANGELOG.md).
 
 ---
 
@@ -51,6 +53,12 @@ C:\Users\mamb2\AppData\Local\Programs\Orange\python.exe -m unittest discover -s 
 
 # Ejecutar simulación de 2 pasadas (puebla data/prices.db y docs/data/deals.json)
 C:\Users\mamb2\AppData\Local\Programs\Orange\python.exe -m src.main --demo
+
+# Ejecutar un escaneo en vivo único (con barridos Menor Precio + limpieza TTL)
+C:\Users\mamb2\AppData\Local\Programs\Orange\python.exe -m src.main --mode scan
+
+# Modo Centinela Local (baja latencia desde IP chilena, ideal para Cyber / Black Friday, cada 90s)
+C:\Users\mamb2\AppData\Local\Programs\Orange\python.exe -m src.main --watch --interval 90
 
 # Probar conectividad real con Telegram (requiere variables de entorno definidas)
 C:\Users\mamb2\AppData\Local\Programs\Orange\python.exe -m src.main --test-telegram

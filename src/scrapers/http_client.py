@@ -84,3 +84,43 @@ def parse_clp_price(raw_value: Any) -> Optional[int]:
         return None
     val = int(digits)
     return val if val > 0 else None
+
+
+_OUT_OF_STOCK_PATTERNS = re.compile(
+    r'(?:"availability"\s*:\s*"https?://schema\.org/(?:OutOfStock|SoldOut|Discontinued)"'
+    r'|"isOutOfStock"\s*:\s*true'
+    r'|"availabilityStatus"\s*:\s*"OUTOFSTOCK")',
+    re.IGNORECASE,
+)
+_IN_STOCK_PATTERNS = re.compile(
+    r'(?:"availability"\s*:\s*"https?://schema\.org/InStock"'
+    r'|"isOutOfStock"\s*:\s*false'
+    r'|"availabilityStatus"\s*:\s*"INSTOCK")',
+    re.IGNORECASE,
+)
+
+
+def verify_live_product_in_stock(url: str, timeout: int = 5) -> bool:
+    """
+    Fast live product-page stock check for high-priority GLITCH alerts.
+    Returns False ONLY when the product page definitively indicates 404/410 or OutOfStock.
+    Fails open (True) on WAF/timeouts so real glitches are never dropped by anti-bot blocks.
+    """
+    if not url or not url.startswith("http"):
+        return True
+    headers = dict(DEFAULT_HEADERS)
+    headers["Accept"] = "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8"
+    try:
+        resp = get_http_session().get(url, headers=headers, timeout=timeout, allow_redirects=True)
+        if resp.status_code in (404, 410):
+            logger.info("Discarding phantom GLITCH (HTTP %s): %s", resp.status_code, url)
+            return False
+        if resp.status_code != 200:
+            return True
+        body = resp.text
+        if _OUT_OF_STOCK_PATTERNS.search(body) and not _IN_STOCK_PATTERNS.search(body):
+            logger.info("Discarding out-of-stock phantom GLITCH: %s", url)
+            return False
+        return True
+    except requests.RequestException:
+        return True

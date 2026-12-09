@@ -631,7 +631,10 @@ class TestBlackFridaySimulation(unittest.TestCase):
 
         blocked_samples = [
             "Control Inalámbrico PS5 DualSense Midnight Black",
+            "Pro Controller Nintendo Switch 2",
             "Juego PS5 God of War Ragnarok",
+            "Death Stranding 2 On The Beach Ps5",
+            "Metaphor ReFantazio Launch Edition PS5",
             "Videojuego EA SPORTS FC 27 para Nintendo Switch",
             "Estación de Carga Dualsense PS5 Blanco",
             "Hub USB-C 7 en 1 Adaptador HDMI",
@@ -658,6 +661,77 @@ class TestBlackFridaySimulation(unittest.TestCase):
         ]
         for title in allowed_samples:
             self.assertFalse(contains_blocked_keyword(title), f"Unexpectedly blocked: {title}")
+
+    def test_intrinsic_missing_zero_glitch_and_zombie_ttl_expiration(self) -> None:
+        """Verify 0%-discount 'missing-zero' errors trigger GLITCH immediately and stale active_deals expire."""
+        from datetime import datetime, timedelta, timezone
+
+        settings = load_settings("config/settings.json")
+        detector = DealDetector(settings, [])
+
+        # 1. Operator uploads a new RTX 4060 gaming laptop at $129.990 with normal_price=$129.990 (0% store discount!)
+        missing_zero_laptop = _snap(
+            "FAL-MISSING-ZERO-RTX",
+            "Falabella",
+            'Notebook Gamer ASUS TUF F15 Intel Core i7 RTX 4060 16GB 512GB 15.6"',
+            "ASUS",
+            "notebooks",
+            129990,
+            129990,
+            "Falabella",
+            "https://www.falabella.com/rtx-glitch",
+        )
+        alert = detector.evaluate(missing_zero_laptop, previous_record=None, market_reference=None)
+        self.assertIsNotNone(alert)
+        self.assertEqual(alert.alert_type, "GLITCH")
+        self.assertIn("especificaciones", alert.reason)
+        self.assertGreaterEqual(alert.savings_clp, 400000)
+
+        # 2. Normal budget Celeron laptop at $199.990 with 0% discount must NOT false-trigger intrinsic glitch
+        budget_celeron = _snap(
+            "FAL-CELERON-NORMAL",
+            "Falabella",
+            'Notebook Lenovo IdeaPad 1 Intel Celeron N4020 4GB 128GB 14"',
+            "Lenovo",
+            "notebooks",
+            199990,
+            199990,
+            "Falabella",
+            "https://www.falabella.com/celeron-ok",
+        )
+        self.assertIsNone(detector.evaluate(budget_celeron, previous_record=None, market_reference=None))
+
+        # 3. Luxury 100ml designer EDP at $19.990 (0% discount) triggers intrinsic GLITCH, deodorant at $19.990 does NOT
+        dior_glitch = _snap(
+            "RIP-DIOR-ZERO",
+            "Ripley",
+            "Perfume Hombre Dior Sauvage Eau de Parfum 100ml",
+            "Dior",
+            "perfumes_hombre",
+            19990,
+            19990,
+            "Ripley",
+            "https://simple.ripley.cl/dior-glitch",
+        )
+        dior_alert = detector.evaluate(dior_glitch, previous_record=None, market_reference=None)
+        self.assertIsNotNone(dior_alert)
+        self.assertEqual(dior_alert.alert_type, "GLITCH")
+
+        # 4. Zombie active_deals TTL pruning removes deals older than max_age_minutes while keeping fresh ones
+        with tempfile.TemporaryDirectory() as tmpdir:
+            with PriceStorage(Path(tmpdir) / "ttl.db") as storage:
+                storage.upsert_active_deal(alert)
+                storage.upsert_active_deal(dior_alert)
+                old_ts = (datetime.now(timezone.utc) - timedelta(minutes=120)).isoformat()
+                with storage.conn:
+                    storage.conn.execute(
+                        "UPDATE active_deals SET updated_at = ? WHERE sku = ?",
+                        (old_ts, "RIP-DIOR-ZERO"),
+                    )
+                pruned = storage.prune_stale_active_deals(max_age_minutes=45)
+                self.assertEqual(pruned, 1)
+                remaining = [d["sku"] for d in storage.get_active_deals()]
+                self.assertEqual(remaining, ["FAL-MISSING-ZERO-RTX"])
 
     def test_telegram_notify_categories_filter_and_new_categories(self) -> None:
         """Verify Telegram notifications fire for all requested categories (incl. watches/perfumes/apparel/hogar) and skip unrequested ones."""

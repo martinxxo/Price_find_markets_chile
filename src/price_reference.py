@@ -171,7 +171,11 @@ def detect_product_subtype(title: str) -> str:
         return "laptop"
 
     # 5. Gaming
-    if any(k in padded for k in (" control ", " dualsense ", " joy-con ", " joycon ", " volante ", " racing wheel ", " estacion de carga ", " reproductor remoto ")):
+    if any(k in padded for k in (
+        " control ", " controller ", " pro controller ", " joystick ", " gamepad ", " mando ",
+        " dualsense ", " joy-con ", " joycon ", " volante ", " racing wheel ",
+        " estacion de carga ", " reproductor remoto ",
+    )):
         return "controller"
     has_console = bool(_CONSOLE_PATTERNS.search(norm))
     has_game = bool(_GAME_PATTERNS.search(norm))

@@ -30,7 +30,7 @@ RIPLEY_DIRECT_URLS = [
     ("camaras", "https://simple.ripley.cl/search/camara?s=mdco"),
     ("cafe", "https://simple.ripley.cl/electro/electrodomesticos/cafeteras?s=mdco"),
     ("ropa_hombre", "https://simple.ripley.cl/moda-hombre?s=mdco"),
-    ("perfumes_hombre", "https://simple.ripley.cl/belleza/perfumes/perfumes-hombre?s=mdco"),
+    ("perfumes_hombre", "https://simple.ripley.cl/search/perfume%20hombre?s=mdco"),
 ]
 
 _NEXT_DATA_RE = re.compile(

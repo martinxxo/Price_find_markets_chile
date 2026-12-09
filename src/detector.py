@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 import unicodedata
 from typing import Any, Optional, Union
 
@@ -264,6 +265,85 @@ class DealDetector:
         return any(tok in RECOGNIZED_TECH_BRANDS for tok in clean.replace("-", " ").split())
 
     @staticmethod
+    def estimate_intrinsic_min_value(
+        snapshot: ProductSnapshot,
+        subtype: str,
+        is_known_brand: bool,
+    ) -> Optional[tuple[int, int, str]]:
+        """
+        Return (conservative_market_clp, max_glitch_trigger_clp, spec_label) for unmistakable
+        high-value specs. Catches 'missing-zero' price errors even when store_discount_pct == 0%.
+        """
+        if not is_known_brand:
+            return None
+        norm = _normalize_text(snapshot.title)
+        cat = snapshot.category.lower().strip()
+
+        if subtype == "laptop":
+            if "macbook" in norm and re.search(r"\bm[2345]\b", norm):
+                return (750000, 320000, "MacBook Chip M2/M3/M4/M5")
+            if re.search(r"\brtx\s*(?:3050|3060|4050|4060|4070|4080|4090|5050|5060|5070|5080)\b", norm):
+                return (620000, 270000, "Notebook Gamer GPU RTX")
+            if re.search(r"(?:\bcore\s*i[579]\b|\bcore\s*(?:ultra\s*)?[579]\b|\bryzen\s*[579]\b)", norm):
+                return (420000, 185000, "Notebook Core i5/i7/Ryzen 5/7")
+
+        elif subtype == "tablet":
+            if re.search(r"(?:\bipad\s*(?:pro|air)\b|\bgalaxy\s*tab\s*s(?:9|10|11)\b)", norm):
+                return (520000, 220000, "Tablet Gama Alta (iPad Air/Pro / Tab S)")
+
+        elif subtype == "smartphone":
+            if re.search(r"\biphone\s*(?:15|16|17)\b", norm):
+                return (580000, 249990, "iPhone 15/16/17")
+            if re.search(r"(?:\biphone\s*(?:13|14)\b|\bgalaxy\s*s(?:24|25|26)\b)", norm):
+                return (430000, 184990, "Smartphone Flagship (iPhone 13-14 / Galaxy S24-S26)")
+
+        elif subtype == "console":
+            if any(
+                tok in norm
+                for tok in (
+                    "control", "controller", "mando", "joystick", "gamepad",
+                    "dualsense", "joy-con", "joycon", "juego", "videojuego",
+                    "estuche", "funda", "cargador", "base", "estacion",
+                )
+            ):
+                return None
+            if ("consola" in norm or re.search(r"\b\d+\s*(?:gb|tb)\b", norm)) and re.search(
+                r"(?:\bplaystation\s*5\b|\bps5\b|\bxbox\s*series\s*x\b|\bnintendo\s*switch\s*2\b)",
+                norm,
+            ):
+                return (460000, 199990, "Consola Next-Gen (PS5 / Switch 2 / Series X)")
+            if ("consola" in norm or re.search(r"\b\d+\s*(?:gb|tb)\b", norm)) and (
+                "nintendo switch" in norm and "oled" in norm
+            ):
+                return (290000, 129990, "Consola Nintendo Switch OLED")
+
+        elif subtype == "tv" or cat == "tv":
+            if "oled" in norm and re.search(r"\b(?:48|55|65|77|83)\b", norm):
+                return (750000, 319990, 'Smart TV OLED 48"+')
+            if re.search(r"\b(?:65|70|75|85)\s*(?:\"|''|”|pulg)", norm):
+                return (420000, 179990, 'Smart TV 65"+')
+            if re.search(r"\b55\s*(?:\"|''|”|pulg)", norm):
+                return (290000, 124990, 'Smart TV 55"')
+
+        elif subtype == "monitor":
+            if "oled" in norm:
+                return (480000, 199990, "Monitor Gamer OLED")
+
+        elif subtype == "coffee_maker":
+            if "superautomatica" in norm or "super automatica" in norm:
+                return (320000, 129990, "Cafetera Espresso Superautomática")
+
+        elif subtype == "perfume":
+            if (
+                re.search(r"\b(?:100|125|150|200)\s*ml\b", norm)
+                and re.search(r"\b(?:dior|chanel|ysl|creed|prada|valentino|gaultier)\b", norm)
+                and not re.search(r"\b(?:desodorante|deodorant|after\s*shave|body|locion|crema|mist)\b", norm)
+            ):
+                return (85000, 32990, "Perfume Lujo 100ml+")
+
+        return None
+
+    @staticmethod
     def _calc_drop_pct(reference_price: int | float, current_price: int) -> float:
         if reference_price <= 0 or current_price >= reference_price:
             return 0.0
@@ -442,13 +522,32 @@ class DealDetector:
                     f"con {store_discount_pct:.1f}% bajo precio normal".replace(",", ".")
                 )
 
+        # Spec-aware Intrinsic Value GLITCH check:
+        # Catches 'missing-zero' errors (e.g. Notebook RTX / MacBook M3 / iPhone 16 / TV OLED 55" at $89.990)
+        # EVEN WHEN normal_price == current_price (0% visible store discount) and unseen in DB!
+        if alert_type is None:
+            intrinsic = self.estimate_intrinsic_min_value(snapshot, subtype, is_known_brand)
+            if intrinsic is not None:
+                est_market_val, max_trigger_clp, spec_label = intrinsic
+                if effective <= max_trigger_clp and (est_market_val - effective) >= min_glitch_profit_clp:
+                    alert_type = "GLITCH"
+                    alert_origin = "intrinsic"
+                    est_ref = max(previous_real_price, est_market_val)
+                    previous_real_price = est_ref
+                    real_drop_pct = self._calc_drop_pct(est_ref, effective)
+                    savings_clp = est_ref - effective
+                    reason = (
+                        f"Error de precio por especificaciones ({spec_label}): "
+                        f"${effective:,} vs piso real ~${est_ref:,} (-{real_drop_pct:.1f}%)".replace(",", ".")
+                    )
+
         # Cross-store market reference check for GLITCH (catches high-margin Black Friday glitches!)
-        # Require verified 90-day history OR >= 2 independent stores, and never invent a GLITCH from an external
-        # price that is >25% higher than the store's own normal_price when the store already lists a discount.
+        # Require verified 90-day history OR >= 2 independent stores, and never invent a GLITCH from a 1-store
+        # external price that is >25% higher than the store's own normal_price when the store already lists a discount.
         market_verified_for_glitch = (
             m_price > effective
             and (m_verified or m_samples >= 2)
-            and (normal_price <= effective or m_price <= int(normal_price * 1.25))
+            and (m_samples >= 2 or normal_price <= effective or m_price <= int(normal_price * 1.25))
         )
         if (
             alert_type is None
@@ -469,7 +568,7 @@ class DealDetector:
 
         # PROTECTIVE SHIELD #1: Validate any GLITCH against real market value!
         # Blocks inflated-price glitches like Monitor $79.990 (was $709.990) when market is $82.990
-        if alert_type == "GLITCH" and alert_origin in ("history", "floor") and m_price > 0:
+        if alert_type == "GLITCH" and alert_origin in ("history", "floor", "intrinsic") and m_price > 0:
             if market_drop_pct < 30.0:
                 if (
                     market_drop_pct >= eff_flash_drop

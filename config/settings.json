@@ -117,5 +117,7 @@
   "exclude_store_card_prices": true,
   "cross_reference_enabled": true,
   "max_live_cross_refs_per_scan": 60,
+  "active_deal_ttl_minutes": 45,
+  "verify_glitch_stock_live": true,
   "public_web_url": "https://martinxxo.github.io/Price_find_markets_chile/"
 }

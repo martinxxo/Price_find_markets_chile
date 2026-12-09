@@ -201,20 +201,48 @@ def fetch_tienda_travel_products(
                 },
             )
         )
-        # For high-priority electronics/appliances, also fetch Page 2 and general in-stock items
-        if limit_per_category >= 40 and category_name in ("celulares", "audio", "consolas", "electrodomesticos"):
+        # For high-priority categories, also fetch Page 2 AND a lowest-price sweep (Ns=sku.activePrice|0)
+        # so any deep-catalog price error jumps straight into Page 1 of the lowest-price sweep!
+        if limit_per_category >= 40 and category_name in (
+            "celulares", "tv", "audio", "consolas", "electrodomesticos", "perfumes_hombre", "ropa_hombre"
+        ):
+            min_floor_map = {
+                "celulares": 45000,
+                "tv": 65000,
+                "audio": 15000,
+                "consolas": 110000,
+                "electrodomesticos": 18000,
+                "perfumes_hombre": 15000,
+                "ropa_hombre": 9000,
+            }
+            floor_val = min_floor_map.get(category_name, 15000)
             tasks.append(
                 (
                     category_name,
                     {
                         "N": dimension_id,
+                        "Nf": f"sku.activePrice|GT {floor_val}",
+                        "Ns": "sku.activePrice|0",
                         "Nr": nr_instock,
-                        "Nrpp": limit_per_category,
-                        "No": limit_per_category,
+                        "Nrpp": min(limit_per_category, 40),
+                        "No": 0,
                         "dimensionId": dimension_id,
                     },
                 )
             )
+            if category_name in ("celulares", "audio", "consolas", "electrodomesticos"):
+                tasks.append(
+                    (
+                        category_name,
+                        {
+                            "N": dimension_id,
+                            "Nr": nr_instock,
+                            "Nrpp": limit_per_category,
+                            "No": limit_per_category,
+                            "dimensionId": dimension_id,
+                        },
+                    )
+                )
 
     for category_name, keyword in KEYWORD_QUERIES:
         tasks.append(
